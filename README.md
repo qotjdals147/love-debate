@@ -1,10 +1,10 @@
 # 된다 vs 안 된다 (love-debate)
 
-앱팩(AppPack) 스낵 시리즈 — 남사친·여사친, 전 연인, 경계·신뢰, 커플·결혼까지
+앱팩(AppFac) 스낵 시리즈 — 남사친·여사친, 전 연인, 경계·신뢰, 커플·결혼까지
 커플 사이에서 실제로 반으로 갈리는 이성·연애 찬반 딜레마 60개를 카드로 넘기는 웹앱입니다.
 
 - 배포: https://love-debate.pages.dev (Cloudflare Pages, 앱팩 공용 계정)
-- 포탈: https://apppack.pages.dev
+- 포탈: https://appfac.pages.dev
 - 자매 앱: https://mbti-debate.pages.dev
 
 ## 기능
