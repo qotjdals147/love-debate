@@ -92,13 +92,32 @@
 
 <header class="topbar">
   <a class="back" href="https://apppack.pages.dev/" aria-label="앱팩으로 돌아가기">← 앱팩</a>
-  <span class="brand">술자리 시리즈</span>
+  <span class="brand">이성 논쟁</span>
+  <button class="help" type="button" id="helpBtn" aria-haspopup="dialog">❓ 게임 방법</button>
   <a class="sibling" href="https://mbti-debate.pages.dev/">MBTI 논쟁 ↗</a>
 </header>
 
+<dialog class="sheet" id="helpModal" aria-labelledby="helpTitle">
+  <div class="sheet-head">
+    <h2 id="helpTitle">된다 vs 안 된다 사용법</h2>
+    <button class="sheet-x" type="button" id="helpClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <ol class="rules">
+      <li><b>질문을 소리 내어 읽는다.</b> 폰을 가운데 두고 서로 된다·안 된다 중 하나를 먼저 말합니다.</li>
+      <li><b>양쪽 논리를 읽는다.</b> 내 생각과 다른 쪽 문장을 읽어 주면 그 자리에서 싸움이 붙습니다.</li>
+      <li><b>꼬리 질문으로 한 단계 더.</b> 카드의 <em>토론 팁</em>을 던지고 표를 눌러 세어 보세요. 표는 이 기기에만 쌓입니다.</li>
+    </ol>
+    <h3>질문은 어떤 기준으로 골랐나</h3>
+    <p>한쪽으로 답이 쏠리거나 뻔한 질문은 뺐습니다. 실제로 커플·친구 사이에서 의견이 반으로 갈리는 상황만 골라 네 갈래(남사친·여사친 / 전 연인 / 경계·신뢰 / 커플·결혼)로 나눴습니다. 정답은 없습니다.</p>
+  </div>
+</dialog>
+
 <main class="wrap" id="app">
-  <h1>된다 vs 안 된다<br><span class="h1-sub">이성·연애 논쟁</span></h1>
-  <p class="lede">깻잎 하나로 시작되는 그 싸움. 답이 반으로 갈리는 질문만 <b>60개</b> 모았습니다. 폰 하나 가운데 두고 서로의 입장을 말해 보세요. 한 바퀴 다 볼 때까지 같은 질문은 다시 나오지 않습니다.</p>
+  <div class="titlebar">
+    <h1>된다 vs 안 된다 · 이성·연애 논쟁</h1>
+    <p class="lede">깻잎 하나로 시작되는 그 싸움 · 질문 <b>60개</b> · 폰 하나로</p>
+  </div>
 
   <nav class="chips" id="filters" aria-label="주제 분류 필터"></nav>
 
@@ -114,26 +133,27 @@
 
     <div class="sides" id="sides">
       <article class="side" id="sideA" data-side="a">
-        <div class="side-head"><span class="tag" id="tagA">된다</span><span class="side-hint">이쪽 논리</span></div>
+        <div class="side-head"><span class="tag" id="tagA">A</span></div>
         <p class="take" id="takeA"></p>
         <button class="vote" id="voteA" type="button"><span class="vote-ico" aria-hidden="true">👏</span><span class="vote-label">이쪽에 한 표</span><b class="num" id="numA">0</b></button>
       </article>
       <div class="vs" aria-hidden="true">VS</div>
       <article class="side" id="sideB" data-side="b">
-        <div class="side-head"><span class="tag" id="tagB">안 된다</span><span class="side-hint">이쪽 논리</span></div>
+        <div class="side-head"><span class="tag" id="tagB">B</span></div>
         <p class="take" id="takeB"></p>
         <button class="vote" id="voteB" type="button"><span class="vote-ico" aria-hidden="true">👏</span><span class="vote-label">이쪽에 한 표</span><b class="num" id="numB">0</b></button>
       </article>
     </div>
 
     <div class="tip" id="tipBox">
-      <span class="tip-label">꼬리 질문</span>
+      <span class="tip-label">토론 팁</span>
       <p id="tip"></p>
     </div>
 
     <div class="card-foot">
-      <button class="link-btn" id="resetVote" type="button">이 질문 표 지우기</button>
-      <span class="save-note">표는 이 기기에만 저장됩니다</span>
+      <button class="link-btn" id="resetVote" type="button">표 지우기</button>
+      <div class="toolbar"><button class="link-btn" id="shuffleRest" type="button">↻ 섞기</button></div>
+      <span class="save-note">표는 이 기기에만</span>
     </div>
 
     <div class="done" id="done" hidden>
@@ -144,30 +164,38 @@
     </div>
   </section>
 
-  <div class="toolbar">
-    <button class="link-btn" id="shuffleRest" type="button">↻ 남은 주제 순서 섞기</button>
-  </div>
-
-  <div class="ad">
-    <span class="ad-label">AD</span>
-    <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-4000901278017603" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  </div>
-
   <nav class="navbar" aria-label="질문 이동">
     <button class="nav-btn" id="prev" type="button">← 이전</button>
     <span class="nav-mid" id="navMid">1 / 60</span>
     <button class="nav-btn primary" id="next" type="button">다음 →</button>
   </nav>
 
-  <section class="prose">
-    <h2>이렇게 쓰세요</h2>
+  <div class="ad">
+    <span class="ad-label">AD</span>
+    <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-4000901278017603" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <details class="faq">
+    <summary>자주 묻는 질문</summary>
+    
+    <details><summary>같은 질문이 다시 나오지 않나요?</summary><p>한 바퀴(전체 60개)를 다 볼 때까지 같은 질문이 다시 나오지 않습니다. 본 질문은 이 기기의 브라우저 저장소에 기록되고, 남은 질문은 무작위로 섞인 큐에서 하나씩 나옵니다. 다 보고 나면 '한 바퀴 완주' 화면에서 새로 섞어 다시 시작할 수 있습니다.</p></details>
+    <details><summary>찬반 투표는 어디에 저장되나요?</summary><p>각 질문의 '된다'와 '안 된다' 표는 이 기기의 브라우저 저장소에만 쌓이고 서버로 보내지지 않습니다. 그래서 여러 명이 폰 하나를 돌려 가며 누르면 그 자리에서 바로 표가 쌓입니다.</p></details>
+    <details><summary>커플이 같이 볼 때 어떻게 쓰나요?</summary><p>질문을 읽고 서로 '된다'인지 '안 된다'인지 먼저 말한 뒤, 양쪽 논리를 읽어 보세요. 의견이 갈리면 꼬리 질문으로 한 단계 더 들어가면 됩니다. 표는 두 사람이 각각 눌러도 됩니다.</p></details>
+    <details><summary>질문은 어떤 기준으로 골랐나요?</summary><p>한쪽으로 답이 쏠리거나 뻔한 질문은 뺐습니다. 실제로 커플 사이에서 의견이 반으로 갈리는 상황만 골라 네 갈래로 나눴습니다. 같은 상황도 사람에 따라 답이 다르기 때문에 정답은 없습니다.</p></details>
+    <details><summary>앱팩은 무엇인가요?</summary><p>앱팩은 매일 곁에 두는 작은 웹앱을 만드는 스튜디오입니다. 이 앱도 그중 하나이며, <a href="https://apppack.pages.dev/">apppack.pages.dev</a>에서 다른 앱을 함께 볼 수 있습니다.</p></details>
+  
+  </details>
+
+  <details class="seo">
+    <summary>앱 소개 · 자세한 이용 방법</summary>
+    <h3>이렇게 쓰세요</h3>
     <ol>
       <li><b>먼저 답을 말한다.</b> 논리를 읽기 전에 각자 "된다"인지 "안 된다"인지 먼저 정합니다. 논리를 먼저 읽으면 답이 끌려갑니다.</li>
       <li><b>서로의 논리를 읽는다.</b> 카드에는 양쪽 논리가 한 줄씩 있습니다. 내 생각과 다른 쪽을 소리 내어 읽어 보세요.</li>
       <li><b>꼬리 질문으로 한 단계 더.</b> "그럼 이건 어디까지 되나?"를 묻는 순간 진짜 토론이 시작됩니다.</li>
     </ol>
 
-    <h2>이런 자리에서 씁니다</h2>
+    <h3>이런 자리에서 씁니다</h3>
     <ul>
       <li>커플이 서로의 선을 확인하고 싶을 때 — 싸우기 전에 기준을 맞추는 용도입니다.</li>
       <li>술자리에서 남녀 의견이 갈릴 때 — 실제로 반으로 갈리는 질문만 있어서 10분은 갑니다.</li>
@@ -175,7 +203,7 @@
       <li>모임에서 익명 투표처럼 — 폰 하나 돌려 가며 표를 쌓으면 다수 의견이 바로 보입니다.</li>
     </ul>
 
-    <h2>질문은 이렇게 골랐어요</h2>
+    <h3>질문은 이렇게 골랐어요</h3>
     <p>한쪽으로 답이 쏠리거나 뻔한 질문은 넣지 않았습니다. 실제로 커플 사이에서 의견이 반으로 갈리는 지점만 60개 골라 네 갈래로 나눴습니다.</p>
     <ul>
       <li><b>남사친·여사친</b> — 단둘이 밥, 새벽 통화, 같은 방, 옷을 빌려 입는 일까지. 어디서 선을 긋느냐가 사람마다 다릅니다.</li>
@@ -184,98 +212,12 @@
       <li><b>커플·결혼</b> — 동거, 통장, 명절, 빚, 맞벌이. 사랑만으로 정리되지 않는 생활의 문제들입니다.</li>
     </ul>
     <p class="small">정답은 없습니다. 같은 상황에서도 사람마다 기준이 다르고, 그 기준이 어디서 왔는지 이야기하는 것이 이 앱의 목적입니다. 서로의 답이 다르다고 관계가 틀린 것은 아닙니다.</p>
+  </details>
 
-    <div class="ad">
-      <span class="ad-label">AD</span>
-      <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-4000901278017603" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
-    <h2>전체 주제 60개</h2>
-    <p class="small">궁금한 주제를 누르면 그 카드로 바로 열립니다.</p>
-    <div class="topics" id="topics">
-      <!--TOPICS_START-->
-<h3>남사친·여사친 <span>25</span></h3>
-<ul>
-<li><a href="?q=friend-01">연인이 오래된 이성 친구와 단둘이 저녁을 먹는다.</a></li>
-<li><a href="?q=friend-02">연인 혼자 있는 집에 이성 친구가 놀러 온다.</a></li>
-<li><a href="?q=friend-03">연인이 이성 친구와 매일 카톡을 주고받는다. 하루 열 개에서 스무 개.</a></li>
-<li><a href="?q=friend-04">연인이 이성 친구의 옷(후드티)을 빌려 입고 돌려준다.</a></li>
-<li><a href="?q=friend-05">연인이 이성 친구들과 1박 2일 단체 여행을 간다. 방 배정이 성별이 섞인 방이다.</a></li>
-<li><a href="?q=friend-06">연인의 이성 친구가 연인을 '자기'라고 부른다. 오래된 호칭 습관이라고 한다.</a></li>
-<li><a href="?q=friend-07">연인이 이성 친구에게 우리 연애 이야기를 상담한다. 내 단점 이야기도 포함된다.</a></li>
-<li><a href="?q=friend-08">연인과 이성 친구가 같은 회사 같은 팀이다. 매일 함께 일한다.</a></li>
-<li><a href="?q=friend-09">아픈 이성 친구 병문안에 연인이 나보다 먼저 다녀왔다.</a></li>
-<li><a href="?q=friend-10">연인이 새벽 2시까지 이성 친구와 통화했다.</a></li>
-<li><a href="?q=friend-11">연인이 이성 친구와 놀이공원에 단둘이 갔다. 우리가 자주 가던 코스다.</a></li>
-<li><a href="?q=friend-12">연인이 이성 친구와 다정하게 찍은 투샷을 SNS에 올렸다.</a></li>
-<li><a href="?q=friend-13">연인이 이성 친구와 주 3회 함께 헬스장에 간다. 단둘이다.</a></li>
-<li><a href="?q=friend-14">연인이 이성 친구와 주 2~3회, 한 시간씩 통화한다.</a></li>
-<li><a href="?q=friend-15">연인의 이성 친구가 우리 집 현관 비밀번호를 안다.</a></li>
-<li><a href="?q=friend-16">이성 친구 생일 선물을 연인이 나와 함께 고르자고 한다.</a></li>
-<li><a href="?q=friend-17">연인이 이성 친구와 같은 우산을 쓰고 걸어왔다. 우산이 하나뿐이었다.</a></li>
-<li><a href="?q=friend-18">연인이 이성 친구와 같은 아파트 단지로 이사했다.</a></li>
-<li><a href="?q=friend-19">연인의 이성 친구가 '너네 헤어지면 나랑 사귈래?'라고 농담했다.</a></li>
-<li><a href="?q=friend-20">연인이 이성 친구에게 우리 여행 계획을 나보다 먼저 공유했다.</a></li>
-<li><a href="?q=friend-21">연인이 이성 친구와 매일 인스타 DM을 주고받는다. 스토리 답장 포함.</a></li>
-<li><a href="?q=friend-22">연인이 성별이 같은 이성 친구와 찜질방·사우나에 간다.</a></li>
-<li><a href="?q=friend-23">연인이 이성 친구와 반려동물을 함께 키운다. 번갈아 돌본다.</a></li>
-<li><a href="?q=friend-24">연인 생일날, 이성 친구가 먼저 전화를 걸어와 연인이 30분을 통화했다.</a></li>
-<li><a href="?q=friend-25">연인이 이성 친구와 단둘이 1박 2일 지방 공연을 보러 간다.</a></li>
-</ul>
-<h3>전 연인 <span>9</span></h3>
-<ul>
-<li><a href="?q=ex-01">연인이 전 연인과 '친구로' 지낸다. 가끔 만나고 연락도 한다.</a></li>
-<li><a href="?q=ex-02">연인이 전 연인의 SNS 게시물에 좋아요를 누르고 댓글을 단다.</a></li>
-<li><a href="?q=ex-03">연인이 이별 6개월 된 전 연인과 단둘이 술을 마셨다.</a></li>
-<li><a href="?q=ex-04">연인이 전 연인이 보낸 생일 축하 메시지에 답장했다.</a></li>
-<li><a href="?q=ex-05">연인이 전 연인과 찍은 사진이 든 추억 상자를 아직 가지고 있다.</a></li>
-<li><a href="?q=ex-06">연인이 전 연인과 같은 회사로 이직했다.</a></li>
-<li><a href="?q=ex-07">연인의 폰에 전 연인 번호가 이름 그대로 저장되어 있다.</a></li>
-<li><a href="?q=ex-08">연인이 전 연인과 같은 친구 모임에 계속 나간다.</a></li>
-<li><a href="?q=ex-09">연인이 전 연인과 공동 명의의 물건(반려동물·차)을 정리하러 단둘로 만난다.</a></li>
-</ul>
-<h3>경계·신뢰 <span>14</span></h3>
-<ul>
-<li><a href="?q=line-01">연인끼리 서로 폰 비밀번호를 아는 것.</a></li>
-<li><a href="?q=line-02">의심이 들어서 연인 폰을 몰래 본다. 한 번만.</a></li>
-<li><a href="?q=line-03">연인의 과거 연애 횟수와 내용을 묻는다.</a></li>
-<li><a href="?q=line-04">연인의 이성 친구를 직접 만나본다.</a></li>
-<li><a href="?q=line-05">연인과 위치를 상시로 공유한다.</a></li>
-<li><a href="?q=line-06">연인의 SNS 팔로우·좋아요 목록을 확인한다.</a></li>
-<li><a href="?q=line-07">데이트 비용은 반반이 맞다.</a></li>
-<li><a href="?q=line-08">연인과의 다툼을 부모님이나 친구에게 상담한다.</a></li>
-<li><a href="?q=line-09">연인에게 전 연인과 찍은 사진을 지워 달라고 한다.</a></li>
-<li><a href="?q=line-10">결혼 후에도 각자 통장을 유지한다.</a></li>
-<li><a href="?q=line-11">연인이 취미에 매달 50만 원을 쓴다. 함께 사는 생활비의 10%다.</a></li>
-<li><a href="?q=line-12">이성 친구와의 대화를 연인에게 전부 보고한다.</a></li>
-<li><a href="?q=line-13">연인이 이성 친구와 찍은 사진을 지운다.</a></li>
-<li><a href="?q=line-14">여행 중 연락은 하루 한 번이면 충분하다.</a></li>
-</ul>
-<h3>커플·결혼 <span>12</span></h3>
-<ul>
-<li><a href="?q=couple-01">결혼 전 동거는 해야 한다.</a></li>
-<li><a href="?q=couple-02">수입이 두 배 차이 나는 연인과의 여행 비용은 수입 비율대로 낸다.</a></li>
-<li><a href="?q=couple-03">결혼 후 부모님과 차로 10분 거리에 산다.</a></li>
-<li><a href="?q=couple-04">명절에는 양가를 번갈아 간다.</a></li>
-<li><a href="?q=couple-05">바쁜 시기에도 하루 한 시간은 통화해야 한다.</a></li>
-<li><a href="?q=couple-06">연인의 친구 중 내가 싫어하는 사람이 있다. 줄여 달라고 말한다.</a></li>
-<li><a href="?q=couple-07">결혼 상대에게 가족 때문에 생긴 1,000만 원의 빚이 있다.</a></li>
-<li><a href="?q=couple-08">결혼 후 맞벌이를 한다.</a></li>
-<li><a href="?q=couple-09">예식 비용은 반반으로 나눈다.</a></li>
-<li><a href="?q=couple-10">연인과 2주 동안 연락 없이 각자 여행을 다녀온다.</a></li>
-<li><a href="?q=couple-11">친구의 연인이 마음에 안 들면 말한다.</a></li>
-<li><a href="?q=couple-12">연인과 하루의 사소한 것까지 공유한다. 점심 메뉴, 회사에서 있었던 일, 기분까지.</a></li>
-</ul>
-<!--TOPICS_END-->
-    </div>
-
-    <h2>자주 묻는 질문</h2>
-    <details><summary>같은 질문이 다시 나오지 않나요?</summary><p>한 바퀴(전체 60개)를 다 볼 때까지 같은 질문이 다시 나오지 않습니다. 본 질문은 이 기기의 브라우저 저장소에 기록되고, 남은 질문은 무작위로 섞인 큐에서 하나씩 나옵니다. 다 보고 나면 '한 바퀴 완주' 화면에서 새로 섞어 다시 시작할 수 있습니다.</p></details>
-    <details><summary>찬반 투표는 어디에 저장되나요?</summary><p>각 질문의 '된다'와 '안 된다' 표는 이 기기의 브라우저 저장소에만 쌓이고 서버로 보내지지 않습니다. 그래서 여러 명이 폰 하나를 돌려 가며 누르면 그 자리에서 바로 표가 쌓입니다.</p></details>
-    <details><summary>커플이 같이 볼 때 어떻게 쓰나요?</summary><p>질문을 읽고 서로 '된다'인지 '안 된다'인지 먼저 말한 뒤, 양쪽 논리를 읽어 보세요. 의견이 갈리면 꼬리 질문으로 한 단계 더 들어가면 됩니다. 표는 두 사람이 각각 눌러도 됩니다.</p></details>
-    <details><summary>질문은 어떤 기준으로 골랐나요?</summary><p>한쪽으로 답이 쏠리거나 뻔한 질문은 뺐습니다. 실제로 커플 사이에서 의견이 반으로 갈리는 상황만 골라 네 갈래로 나눴습니다. 같은 상황도 사람에 따라 답이 다르기 때문에 정답은 없습니다.</p></details>
-    <details><summary>앱팩은 무엇인가요?</summary><p>앱팩은 매일 곁에 두는 작은 웹앱을 만드는 스튜디오입니다. 이 앱도 그중 하나이며, <a href="https://apppack.pages.dev/">apppack.pages.dev</a>에서 다른 앱을 함께 볼 수 있습니다.</p></details>
-  </section>
+  <div class="ad">
+    <span class="ad-label">AD</span>
+    <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-4000901278017603" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
 </main>
 
 <footer class="foot">
